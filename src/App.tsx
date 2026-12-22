@@ -1,40 +1,40 @@
-import { useState } from 'react'
-import { Navbar } from './components/Navbar'
-import { Hero } from './components/Hero'
-import { SolutionsSection } from './components/SolutionsSection'
-import { TechnologySection } from './components/TechnologySection'
-import { ProductsSection } from './components/ProductsSection'
-import { GlobalSection } from './components/GlobalSection'
-import { TrustSection } from './components/TrustSection'
-import { HeritageSection } from './components/HeritageSection'
-import { ContactSection } from './components/ContactSection'
-import { Footer } from './components/Footer'
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { Layout } from './components/Layout'
+import { HomePage } from './pages/HomePage'
+import { SolutionsPage } from './pages/SolutionsPage'
+import { TechnologyPage } from './pages/TechnologyPage'
+import { ProductsPage } from './pages/ProductsPage'
+import { GlobalPage } from './pages/GlobalPage'
+import { CompanyPage } from './pages/CompanyPage'
+import { ContactPage } from './pages/ContactPage'
 
 export default function App() {
-  const [quoteTopic, setQuoteTopic] = useState('')
-
-  const handleRequestQuote = (topic: string) => {
-    setQuoteTopic(topic)
-    const contactEl = document.getElementById('contact')
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
-  }
-
   return (
-    <div className="min-h-screen flex flex-col bg-[#070B0E]">
-      <Navbar />
-      <main className="flex-1">
-        <Hero />
-        <SolutionsSection onRequestQuote={handleRequestQuote} />
-        <TechnologySection />
-        <ProductsSection onRequestQuote={handleRequestQuote} />
-        <GlobalSection />
-        <TrustSection />
-        <HeritageSection />
-        <ContactSection prefilledTopic={quoteTopic} />
-      </main>
-      <Footer />
-    </div>
+    <HashRouter>
+      <Layout>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+
+          <Route path="/solutions" element={<SolutionsPage />} />
+          <Route path="/solutions/:slug" element={<SolutionsPage />} />
+
+          <Route path="/technology" element={<TechnologyPage />} />
+          <Route path="/technology/:slug" element={<TechnologyPage />} />
+
+          <Route path="/products" element={<ProductsPage />} />
+          <Route path="/products/:id" element={<ProductsPage />} />
+
+          <Route path="/global" element={<GlobalPage />} />
+          <Route path="/global/:tab" element={<GlobalPage />} />
+
+          <Route path="/company" element={<CompanyPage />} />
+          <Route path="/company/:tab" element={<CompanyPage />} />
+
+          <Route path="/contact" element={<ContactPage />} />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Layout>
+    </HashRouter>
   )
 }
